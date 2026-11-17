@@ -1,0 +1,23 @@
+---
+- name: Configurar la aplicación con secretos
+  hosts: db
+  become: true
+  vars_files:
+    - secretos.yml
+  tasks:
+    - name: Directorio de configuración
+      ansible.builtin.file:
+        path: /etc/miapp
+        state: directory
+        mode: "0755"
+
+    - name: Credenciales de la base de datos
+      ansible.builtin.copy:
+        content: |
+          usuario=app
+          password={{ db_password }}
+          token={{ api_token }}
+        dest: /etc/miapp/db.conf
+        owner: root
+        mode: "0600"
+      no_log: true

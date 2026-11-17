@@ -1,0 +1,14 @@
+---
+- name: Configuración común
+  hosts: all
+  become: true
+  roles:
+    - comun
+
+- name: Servidores web
+  hosts: web
+  become: true
+  roles:
+    - role: webserver
+      vars:
+        nginx_puerto: 8081

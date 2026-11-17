@@ -1,0 +1,13 @@
+FROM rockylinux/rockylinux:9
+ENV container=docker
+RUN dnf -y install systemd openssh-server openssh-clients sudo python3 iproute procps-ng \
+    && dnf clean all \
+    && find /etc/systemd/system /usr/lib/systemd/system -path '*.wants/*' \
+       \( -name '*getty*' -o -name '*udev*' \) -delete || true
+RUN useradd -m -s /bin/bash ansible && echo 'ansible ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/ansible \
+    && mkdir -p /home/ansible/.ssh && chmod 700 /home/ansible/.ssh
+COPY id_lab.pub /home/ansible/.ssh/authorized_keys
+RUN chown -R ansible:ansible /home/ansible/.ssh && chmod 600 /home/ansible/.ssh/authorized_keys \
+    && systemctl enable sshd.service
+STOPSIGNAL SIGRTMIN+3
+CMD ["/sbin/init"]

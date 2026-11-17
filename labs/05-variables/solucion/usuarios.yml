@@ -1,0 +1,24 @@
+---
+- name: Usuarios y variables
+  hosts: all
+  become: true
+  vars:
+    mensaje: hola
+  tasks:
+    - name: Crear usuarios
+      ansible.builtin.user:
+        name: "{{ item }}"
+        shell: /bin/bash
+      loop: "{{ usuarios }}"
+
+    - name: Rol del servidor
+      ansible.builtin.copy:
+        content: "{{ rol_servidor }}\n"
+        dest: /etc/rol_servidor
+        mode: "0644"
+
+    - name: Mensaje
+      ansible.builtin.copy:
+        content: "{{ mensaje }}\n"
+        dest: /tmp/mensaje.txt
+        mode: "0644"

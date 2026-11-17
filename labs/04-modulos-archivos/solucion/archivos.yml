@@ -1,0 +1,34 @@
+---
+- name: Gestión de archivos
+  hosts: all
+  become: true
+  tasks:
+    - name: Directorio de la aplicación
+      ansible.builtin.file:
+        path: /opt/miapp
+        state: directory
+        owner: root
+        mode: "0755"
+
+    - name: Archivo de configuración
+      ansible.builtin.copy:
+        src: config.ini
+        dest: /opt/miapp/config.ini
+        mode: "0640"
+
+    - name: Enlace en /etc
+      ansible.builtin.file:
+        src: /opt/miapp/config.ini
+        dest: /etc/miapp.ini
+        state: link
+
+    - name: Variable de entorno
+      ansible.builtin.lineinfile:
+        path: /etc/environment
+        regexp: '^APP_ENV='
+        line: APP_ENV=produccion
+
+    - name: Borrar basura
+      ansible.builtin.file:
+        path: /tmp/basura.log
+        state: absent

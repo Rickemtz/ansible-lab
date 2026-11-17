@@ -1,0 +1,13 @@
+# Gestionado por Ansible - no editar a mano
+server {
+    listen {{ nginx_puerto }} default_server;
+    listen [::]:{{ nginx_puerto }} default_server;
+
+    root /var/www/html;
+    index index.html;
+    server_name _;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

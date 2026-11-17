@@ -1,0 +1,22 @@
+---
+- name: Configurar servidores web
+  hosts: web
+  become: true
+  tasks:
+    - name: Instalar nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Nginx iniciado y habilitado
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Página de inicio
+      ansible.builtin.copy:
+        content: "Servidor gestionado por Ansible"
+        dest: /var/www/html/index.html
+        mode: "0644"

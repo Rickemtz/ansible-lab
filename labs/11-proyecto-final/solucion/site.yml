@@ -1,0 +1,21 @@
+---
+- name: Configuración común
+  hosts: all
+  become: true
+  roles:
+    - role: comun
+      tags: comun
+
+- name: Servidores web
+  hosts: web
+  become: true
+  roles:
+    - role: webserver
+      tags: web
+
+- name: Base de datos
+  hosts: db
+  become: true
+  roles:
+    - role: basedatos
+      tags: db

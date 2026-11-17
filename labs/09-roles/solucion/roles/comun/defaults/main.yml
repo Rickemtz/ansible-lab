@@ -1,0 +1,4 @@
+---
+paquetes_comunes:
+  - tree
+  - wget

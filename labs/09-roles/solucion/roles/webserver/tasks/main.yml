@@ -1,0 +1,25 @@
+---
+- name: Instalar nginx
+  ansible.builtin.apt:
+    name: nginx
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Configuración del sitio
+  ansible.builtin.template:
+    src: sitio.conf.j2
+    dest: /etc/nginx/sites-available/default
+    mode: "0644"
+  notify: Reiniciar nginx
+
+- name: Página de inicio
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    mode: "0644"
+
+- name: Nginx iniciado y habilitado
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

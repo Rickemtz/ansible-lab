@@ -1,0 +1,17 @@
+---
+- name: Actualizar caché de apt
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_os_family == "Debian"
+
+- name: Paquetes comunes
+  ansible.builtin.package:
+    name: "{{ paquetes_comunes }}"
+    state: present
+
+- name: Marca de gestión
+  ansible.builtin.copy:
+    content: "ansible\n"
+    dest: /etc/gestionado_por
+    mode: "0644"

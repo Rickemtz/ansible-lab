@@ -1,0 +1,23 @@
+---
+- name: Actualizar caché de apt
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_os_family == "Debian"
+
+- name: Usuarios administradores
+  ansible.builtin.user:
+    name: "{{ item }}"
+    shell: /bin/bash
+  loop: "{{ admins }}"
+
+- name: Paquetes base
+  ansible.builtin.package:
+    name: tree
+    state: present
+
+- name: Mensaje de bienvenida
+  ansible.builtin.template:
+    src: motd.j2
+    dest: /etc/motd
+    mode: "0644"

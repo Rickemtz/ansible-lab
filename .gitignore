@@ -1,0 +1,9 @@
+# Llave SSH del laboratorio (se genera con `lab setup`)
+.ssh/
+docker/id_lab.pub
+# Progreso personal y carpeta de trabajo
+.progreso.json
+workspace/
+__pycache__/
+*.pyc
+.vault_pass

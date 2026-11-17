@@ -1,0 +1,33 @@
+---
+- name: Facts y condicionales
+  hosts: all
+  become: true
+  tasks:
+    - name: Vim en Debian/Ubuntu
+      ansible.builtin.apt:
+        name: vim
+        update_cache: true
+      when: ansible_os_family == "Debian"
+
+    - name: Vim en RedHat/Rocky
+      ansible.builtin.dnf:
+        name: vim-enhanced
+      when: ansible_os_family == "RedHat"
+
+    - name: Información del sistema
+      ansible.builtin.copy:
+        content: "{{ ansible_distribution }} {{ ansible_distribution_major_version }}\n"
+        dest: /etc/info_sistema
+        mode: "0644"
+
+    - name: Buscar archivo legacy
+      ansible.builtin.stat:
+        path: /etc/app_legacy.conf
+      register: legacy
+
+    - name: Marcar migración pendiente
+      ansible.builtin.copy:
+        content: "pendiente\n"
+        dest: /etc/migracion.txt
+        mode: "0644"
+      when: legacy.stat.exists

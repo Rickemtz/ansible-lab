@@ -1,0 +1,13 @@
+=== Bienvenido a {{ inventory_hostname }} ===
+IP: {{ ansible_default_ipv4.address }}
+Sistema: {{ ansible_distribution }} {{ ansible_distribution_version }}
+{% if 'web' in group_names %}
+Rol: WEB
+{% else %}
+Rol: DB
+{% endif %}
+Servicios:
+{% for s in servicios %}
+ - {{ s }}
+{% endfor %}
+Contacto: {{ admin_email }}
