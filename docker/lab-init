@@ -1,0 +1,5 @@
+#!/bin/sh
+# El contenedor tiene su propio namespace de cgroups (--cgroupns=private):
+# volver a montarlo en escritura solo afecta a este contenedor, no al equipo anfitrión.
+mount -o remount,rw /sys/fs/cgroup || { echo "lab-init: no se pudo montar /sys/fs/cgroup" >&2; exit 1; }
+exec /sbin/init

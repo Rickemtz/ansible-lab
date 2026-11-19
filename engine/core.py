@@ -187,7 +187,9 @@ def create_nodes():
     destroy_nodes()
     for name, ip, img in NODES:
         sh(["docker", "run", "-d", "--name", PREFIX + name, "--hostname", name,
-            "--network", NETWORK, "--ip", ip, "--privileged", "--cgroupns=private",
+            "--network", NETWORK, "--ip", ip,
+            # SIN --privileged: los nodos no deben ver las terminales ni dispositivos del equipo
+            "--cgroupns=private", "--cap-add", "SYS_ADMIN",
             "--tmpfs", "/run", "--tmpfs", "/run/lock", "--label", "ansible-lab=1", img], check=True)
     deadline = time.time() + 60
     pending = {ip for _, ip, _ in NODES}

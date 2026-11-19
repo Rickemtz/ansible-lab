@@ -10,5 +10,9 @@ RUN useradd -m -s /bin/bash ansible && echo 'ansible ALL=(ALL) NOPASSWD:ALL' > /
 COPY id_lab.pub /home/ansible/.ssh/authorized_keys
 RUN chown -R ansible:ansible /home/ansible/.ssh && chmod 600 /home/ansible/.ssh/authorized_keys \
     && rm -f /usr/sbin/policy-rc.d && systemctl enable ssh.service && rm -f /etc/update-motd.d/*
+# Aislar del equipo anfitrión: sin terminales, logind ni udev
+RUN systemctl mask getty.target console-getty.service getty@.service serial-getty@.service autovt@.service systemd-logind.service systemd-udevd.service systemd-udevd-control.socket systemd-udevd-kernel.socket systemd-udev-trigger.service systemd-vconsole-setup.service systemd-firstboot.service sys-kernel-debug.mount sys-kernel-tracing.mount sys-kernel-config.mount dev-hugepages.mount dev-mqueue.mount 2>/dev/null || true
 STOPSIGNAL SIGRTMIN+3
-CMD ["/sbin/init"]
+COPY lab-init /usr/local/bin/lab-init
+RUN chmod 755 /usr/local/bin/lab-init
+CMD ["/usr/local/bin/lab-init"]
